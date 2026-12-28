@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPI Fraud Detection</title>
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f4f6fb;color:#1c2333;line-height:1.5}
+main{max-width:860px;margin:auto;padding:16px}
+h1{margin:8px 0 4px}h2{font-size:1.15rem;margin-top:0}
+section{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px #0001}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.card{background:#1f3a8a;color:#fff;border-radius:12px;padding:14px;text-align:center}
+.card b{display:block;font-size:1.7rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:8px 6px;border-bottom:1px solid #e3e7f0;text-align:center}
+th:first-child,td:first-child{text-align:left}
+.best{background:#e8f5e9;font-weight:600}
+.bar{display:flex;align-items:center;gap:8px;margin:8px 0}
+.bar span{width:150px;font-size:.9rem}
+.bar i{display:block;height:14px;background:#3b5bdb;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<h1>UPI Fraud Detection</h1>
+<p>Machine learning model to classify UPI transactions as fraud or normal.</p>
+
+<div class="cards">
+<div class="card"><b>100%</b>Fraud recall</div>
+<div class="card"><b>79.5%</b>Precision</div>
+<div class="card"><b>0.886</b>Test F1</div>
+<div class="card"><b>94.9%</b>Accuracy</div>
+</div>
+
+<section>
+<h2>Data and method</h2>
+<ul>
+<li>80,000 training and 20,000 test transactions</li>
+<li>16,065 fraud cases in training data (about 20%)</li>
+<li>Removed Transaction_ID and three constant ID count columns</li>
+<li>One-hot encoding for categorical columns</li>
+<li>Depth and threshold chosen by cross-validation on training data</li>
+</ul>
+</section>
+
+<section>
+<h2>Model comparison (fraud class)</h2>
+<table>
+<tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th><th>Accuracy</th></tr>
+<tr><td>Logistic Regression</td><td>0.81</td><td>0.89</td><td>0.84</td><td>0.94</td></tr>
+<tr><td>Decision Tree</td><td>0.81</td><td>0.82</td><td>0.81</td><td>0.93</td></tr>
+<tr class="best"><td>Random Forest</td><td>0.79</td><td>1.00</td><td>0.89</td><td>0.95</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Final model: Random Forest</h2>
+<p>Max depth 16, min samples per leaf 5, threshold 0.3.<br>Train F1 0.889, test F1 0.886.</p>
+<table>
+<tr><th></th><th>Predicted normal</th><th>Predicted fraud</th></tr>
+<tr><td>Actual normal</td><td>15,049</td><td>1,017</td></tr>
+<tr><td>Actual fraud</td><td>0</td><td>3,934</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Top features</h2>
+<p><small>Importance from the initial Random Forest, before Transaction_ID was removed.</small></p>
+<div class="bar"><span>Days since last txn</span><i style="width:160px;max-width:45%"></i>0.160</div>
+<div class="bar"><span>Amount deviation</span><i style="width:146px;max-width:41%"></i>0.146</div>
+<div class="bar"><span>Txn frequency</span><i style="width:117px;max-width:33%"></i>0.117</div>
+<div class="bar"><span>Amount</span><i style="width:88px;max-width:25%"></i>0.088</div>
+</section>
+
+<section>
+<h2>Limitations</h2>
+<p>Fraud labels appear to follow simple patterns, mainly transaction amount deviation and merchant category. The data may be synthetic or rule-labelled, so results may not generalize to real UPI transactions.</p>
+</section>
+</main>
+</body>
+</html>
